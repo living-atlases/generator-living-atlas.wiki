@@ -210,3 +210,5 @@ So you'll obtain:
 └── tool
 ```
 Prerequisite: some `tomcat7` user in your machine or you can also configure the `tomcat` and `tomcat7_user` variables.
+
+For now this doesn't works for CAS and Spatial services because they use a `include_role`. See [tag inheritance](https://docs.ansible.com/ansible/latest/user_guide/playbooks_tags.html#tag-inheritance).
