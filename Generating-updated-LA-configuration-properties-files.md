@@ -9,7 +9,7 @@ This can be useful for instance to:
 
 We can use our LA generator and run `ansiblew` (the `ansible-playbook` wrapper) to generate only the properties for the LA services. 
 
-For this we can patch the generated main inventory and `ansiblew` like this:
+For this run the generator with your specific node values and patch the generated main inventory and `ansiblew` like this:
 
 ```patch
 diff --git a/ansiblew b/ansiblew
