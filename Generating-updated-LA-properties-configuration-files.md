@@ -5,9 +5,11 @@ This can be useful for instance to:
 - to compare with your current configuration
 - to use in a development environment
 - to package some default configuration
-- for documentation
+- for documentation purposes
 
-We can run our LA generator to generate in some moment only the properties for the LA services. For this we can patch like this our main inventory:
+We can use our LA generator and run `ansiblew` (the `ansible-playbook` wrapper) to generate only the properties for the LA services. 
+
+For this we can patch the generated main inventory and `ansiblew` like this:
 
 ```patch
 diff --git a/ansiblew b/ansiblew
@@ -135,3 +137,76 @@ You will get the typical `/data/*/config/*` files for the main LA services (coll
 ```
 /home/youruser/dev/ala-properties
 ```
+So you'll obtain:
+
+```
+.
+├── ala-bie
+│   └── config
+├── ala-collectory
+│   ├── config
+│   │   ├── ala-collectory-config.properties
+│   │   ├── charts.json
+│   │   ├── connection-profiles.json
+│   │   └── default-gbif-licence-mapping.json
+│   ├── data
+│   │   └── taxa
+│   │       └── taxa.json
+│   ├── taxa
+│   │   └── data
+│   └── upload
+│       └── tmp
+├── ala-hub
+│   ├── cache
+│   ├── config
+│   │   ├── ala-hub-config.properties
+│   │   ├── charts.json
+│   │   ├── GeoLite2-City.mmdb
+│   │   ├── grouped_facets_ala.json
+│   │   └── system-message.json
+│   ├── download
+│   │   └── GeoLite2-City.tar.gz
+│   └── geolite_db
+│       └── GeoLite2-City_20191112
+│           ├── COPYRIGHT.txt
+│           ├── GeoLite2-City.mmdb
+│           ├── LICENSE.txt
+│           └── README.txt
+├── bie
+│   └── import
+├── bie-index
+│   └── config
+│       ├── bie-index-config.yml
+│       ├── conservation-lists.json
+│       ├── favourites.json
+│       ├── image-lists.json
+│       └── vernacular-lists.json
+├── biocache
+│   ├── config
+│   │   ├── biocache-config.properties
+│   │   ├── facets.json
+│   │   ├── log4j.xml
+│   │   └── subgroups.json
+│   └── layers
+├── biocache-delete
+├── biocache-load
+├── biocache-media
+├── biocache-upload
+│   ├── status
+│   └── temp
+├── cache
+├── offline
+│   └── exports
+├── regions
+│   └── config
+│       ├── menu-config.json
+│       ├── regions-config.properties
+│       ├── state-emblems.json
+│       └── stateEmblems.txt
+├── specieslist-webapp
+│   └── config
+│       └── specieslist-webapp-config.properties
+├── tmp
+└── tool
+```
+Prerequisite: some `tomcat7` user in your machine or you can also configure the `tomcat` and `tomcat7_user` variables.
