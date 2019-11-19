@@ -1,4 +1,4 @@
-Many times, we find ourselves asking for some updated configuration for some service to other portals.
+Many times, we find ourselves asking for some updated configuration for some service to other portals. Or the configuration directory structures, permissions etc.
 
 This can be useful for instance to:
 - use in your docker images
